@@ -4,6 +4,43 @@ Changelog
 Newest first. Each version matches the one printed in the PDF.
 
 
+1.8.0 - 2026-11-21
+------------------
+
+  - scope: firmware status dated 2026-11-21; 102_40497 is still the newest
+  - checks: C-04 grades FTP from WAN, M-06 anonymous FTP; the collector
+    reads enable_ftp and ftp_wanac
+  - conventions: 4.4 counts outside tests only on a public WAN address,
+    plus IPv6 when on; the collector reads wan0_ipaddr and ipv6_service
+  - procedure: after a reboot, every collector value but wan0_ipaddr must
+    persist
+  - C-01: greps /jffs/syslog.log* too, where the firmware logs while /jffs
+    is writable, and web-UI [LOGIN] lines; the fix drops "RAM-only"
+  - C-01: host check also fingerprints /root/.ssh/authorized_keys; a
+    reboot_schedule_enable of 0 you did not set is an indicator
+  - C-01: evidence lists /jffs recursively and keeps the live key file,
+    once the file is 0600
+  - C-01: host keys that survive the reset are deleted; the old key is
+    cleared before the next login
+  - M-04: guest ok = yes in [global] fails the router check
+  - H-01, M-01, M-04, L-02, L-06, I-01: 2026-10-24 records; H-01 passes on
+    102_40497
+  - limits: October 2026 ASUS bulletins, guest networks and /jffs modes
+    listed as open items
+  - refs: GreyNoise and ASUS cited directly; Guru3D and service-event.sh
+    dropped; Merlin sources, FTP FAQ, RFC 6598, vsftpd, curl added: 39
+  - docs: README lists C-04, M-06, curl and the PDF check tools
+
+
+1.7.2 - 2026-10-29
+------------------
+
+  - I-02: commit the reset, so a probe that a GUI apply wrote to flash is
+    cleared there too; narrow the section 4.3 exception to the probe line
+  - metadata: set the author to Ryan Musante, as in the sibling report
+  - docs: add the MIT LICENSE; say in the README why fixes use the web UI
+
+
 1.7.1 - 2026-10-18
 ------------------
 
