@@ -1,6 +1,6 @@
 # RT-BE92U Stock Firmware: SSH Security and Health Audit
 
-Version 1.8.0 · 2026-11-21 · ASUS RT-BE92U · Asuswrt 3.0.0.6.102 (stock)
+Version 1.9.0 · 2026-12-03 · ASUS RT-BE92U · Asuswrt 3.0.0.6.102 (stock)
 
 A printable runbook for auditing an ASUS RT-BE92U on stock Asuswrt over SSH,
 from AyySSHush backdoor indicators and WAN exposure to firmware currency,
@@ -13,17 +13,18 @@ ASUS release as of 2026-11-21.
 
 | File | What It Is |
 | --- | --- |
-| `rt-be92u-ssh-audit.pdf` | The runbook: 13 pages, US Letter |
+| `rt-be92u-ssh-audit.pdf` | The runbook: 15 pages, US Letter |
 | `README.md` | This file |
 | `CHANGELOG.md` | Release history, newest first |
 | `LICENSE` | MIT license covering the runbook and these documents |
 
-**PDF checksum.** 158,608 B, SHA-256
-`2a69801cecc745fa364567b94f57154faa5e5fa3bda11654f2e33347705b817d`.
+**PDF checksum.** 173,546 B, SHA-256
+`9f243e5bd9f1860ed296ab2c10e4f5a70e3753b562cc7f7dbd362ac497bd0e35`.
 
 ## What Is Inside
 
-Ten sections: scope; a summary table with severity, state and verdict rules;
+A cover with the check profile, document details and contents, then ten
+sections: scope; a summary table with severity, state and verdict rules;
 the procedure; conventions, outside tests included; SSH setup and nvram
 snapshots; a read-only collector; the checks; changes not to apply;
 limitations and open items; and 39 references.
@@ -92,7 +93,7 @@ them on the host at mode 0600, never on the router's Samba or FTP share.
 
 ```fish
 begin
-    set -l want 2a69801cecc745fa364567b94f57154faa5e5fa3bda11654f2e33347705b817d
+    set -l want 9f243e5bd9f1860ed296ab2c10e4f5a70e3753b562cc7f7dbd362ac497bd0e35
     set -l got (sha256sum rt-be92u-ssh-audit.pdf | string split -f1 -- ' ')
     test "$got" = "$want"; and echo MATCH; or echo MISMATCH
 end
@@ -101,7 +102,7 @@ pdfinfo rt-be92u-ssh-audit.pdf | grep -E '^(Title|Pages|Page size):'
 pdffonts rt-be92u-ssh-audit.pdf
 ```
 
-Expect MATCH, no qpdf errors, 13 Letter pages and three embedded Liberation
+Expect MATCH, no qpdf errors, 15 Letter pages and three embedded Liberation
 fonts.
 
 ## Scope and Limits

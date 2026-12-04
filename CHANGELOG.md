@@ -4,6 +4,20 @@ Changelog
 Newest first. Each version matches the one printed in the PDF.
 
 
+1.9.0 - 2026-12-03
+------------------
+
+  - cover: new full-bleed navy title page with the purpose, the check
+    profile by severity, document details, contents and the snapshot
+    handling rule; the body starts on page 2, numbered 1 to 14
+  - checks: each severity group opens with its definition, ID range and
+    check count; check headings carry a severity badge
+  - summary: the PAGE column follows the new page numbers
+  - doc: rebuilt with WeasyPrint as a tagged PDF with a PDF/UA-1
+    identifier; still Liberation Sans and Mono; 15 pages, was 13
+  - docs: README version, page count, PDF checksum and cover
+
+
 1.8.0 - 2026-11-21
 ------------------
 
