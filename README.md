@@ -1,6 +1,6 @@
 # RT-BE92U Stock Firmware: SSH Security and Health Audit
 
-Version 1.9.0 · 2026-12-03 · ASUS RT-BE92U · Asuswrt 3.0.0.6.102 (stock)
+Version 1.9.1 · 2026-12-05 · ASUS RT-BE92U · Asuswrt 3.0.0.6.102 (stock)
 
 A printable runbook for auditing an ASUS RT-BE92U on stock Asuswrt over SSH,
 from AyySSHush backdoor indicators and WAN exposure to firmware currency,
@@ -18,8 +18,8 @@ ASUS release as of 2026-11-21.
 | `CHANGELOG.md` | Release history, newest first |
 | `LICENSE` | MIT license covering the runbook and these documents |
 
-**PDF checksum.** 173,546 B, SHA-256
-`9f243e5bd9f1860ed296ab2c10e4f5a70e3753b562cc7f7dbd362ac497bd0e35`.
+**PDF checksum.** 176,474 B, SHA-256
+`721d2e56a9c8a9d8164b9d512c9757b3b90aa1f6cf13c125035872003f3f0bdd`.
 
 ## What Is Inside
 
@@ -93,7 +93,7 @@ them on the host at mode 0600, never on the router's Samba or FTP share.
 
 ```fish
 begin
-    set -l want 9f243e5bd9f1860ed296ab2c10e4f5a70e3753b562cc7f7dbd362ac497bd0e35
+    set -l want 721d2e56a9c8a9d8164b9d512c9757b3b90aa1f6cf13c125035872003f3f0bdd
     set -l got (sha256sum rt-be92u-ssh-audit.pdf | string split -f1 -- ' ')
     test "$got" = "$want"; and echo MATCH; or echo MISMATCH
 end

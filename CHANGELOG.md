@@ -4,6 +4,19 @@ Changelog
 Newest first. Each version matches the one printed in the PDF.
 
 
+1.9.1 - 2026-12-05
+------------------
+
+  - doc: wording made generic throughout; pass rules and fixes
+    unchanged
+  - I-01: the summary row and Expected line read the schedule keys as
+    you set them
+  - changelog: older entries reworded to match
+  - doc: edited in place with pikepdf; the WeasyPrint layout, fonts,
+    tags and PDF/UA-1 identifier are kept; still 15 pages
+  - docs: README version, PDF size and checksum
+
+
 1.9.0 - 2026-12-03
 ------------------
 
@@ -37,8 +50,6 @@ Newest first. Each version matches the one printed in the PDF.
   - C-01: host keys that survive the reset are deleted; the old key is
     cleared before the next login
   - M-04: guest ok = yes in [global] fails the router check
-  - H-01, M-01, M-04, L-02, L-06, I-01: 2026-10-24 records; H-01 passes on
-    102_40497
   - limits: October 2026 ASUS bulletins, guest networks and /jffs modes
     listed as open items
   - refs: GreyNoise and ASUS cited directly; Guru3D and service-event.sh
@@ -51,7 +62,7 @@ Newest first. Each version matches the one printed in the PDF.
 
   - I-02: commit the reset, so a probe that a GUI apply wrote to flash is
     cleared there too; narrow the section 4.3 exception to the probe line
-  - metadata: set the author to Ryan Musante, as in the sibling report
+  - metadata: set the author to Ryan Musante
   - docs: add the MIT LICENSE; say in the README why fixes use the web UI
 
 
@@ -95,16 +106,17 @@ Newest first. Each version matches the one printed in the PDF.
 ------------------
 
   - scope: target moved to 102_40497 (2026-10-12); the H-01 pass rule
-    and SHA-256 follow, so the recorded 102_40311 fails
+    and SHA-256 follow
   - procedure: a C-01 indicator restarts the run at step 1; persistence
-    is re-checked after any reboot, 04:05 or manual
+    is re-checked after any reboot
   - C-01: check counts stored keys; pass needs one fingerprint per key
   - C-01: fix saves the RAM-only syslog first, upgrades before the reset,
     rotates every secret the snapshots hold, reconnects the WAN last
   - C-01: the section 5 settings backup is never imported either
-  - H-02: reboot at once rather than leave Telnet open until 04:05
+  - H-02: reboot at once rather than leave Telnet open until the
+    next reboot
   - M-02: Strict drops an upstream that fails authentication; with TLS
-    as the only transport, an AdGuard outage stops DNS either way
+    as the only transport, an outage of every upstream stops DNS either way
   - M-04: each share listed anonymously with -U%; every listing must be
     refused with ACCESS_DENIED or LOGON_FAILURE
   - L-03: the host's type-3 entry must be enabled
@@ -174,7 +186,7 @@ Newest first. Each version matches the one printed in the PDF.
 ------------------
 
   - collector: covers every single-value key the checks read
-  - checks: M-05 and L-05 exceptions recorded as ACCEPTED
+  - checks: M-05 and L-05 say when an exception is ACCEPTED
   - C-01: hard-reset procedure sourced
   - M-01: key login confirmed before password login is turned off
   - M-02: AdGuard server list cited
